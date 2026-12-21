@@ -17,7 +17,6 @@ REST API**, and a **React admin dashboard**, all on **Supabase** (Postgres, Auth
 - 4–5 min walkthrough (mobile offline → sync, dashboard proof trail + export, code structure): [Watch the walkthrough](https://drive.google.com/file/d/1Rdbfctx0Dhl8CL9utooG42Zq9d77mL_Z/view?usp=drivesdk)
 - 2–3 min Mobile Application Strength Showcase: [Watch the showcase](https://drive.google.com/file/d/1gJiQUhVg-pM75jsP-GZJZO5n0I46Kqa7/view?usp=drivesdk)
 
-Scripts for both: [`docs/video-scripts.md`](docs/video-scripts.md).
 
 ## Architecture
 
