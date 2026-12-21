@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+  --color-ink: #0f172a;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Fixed-dark chrome (sidebar, login backdrop) and the ink/on-ink pair are THEME TOKENS, not neutral-scale colours. */
+@theme {
+  --color-chrome: #0f172a;
+  --color-chrome-fg: #cbd5e1;
+  --color-chrome-muted: #94a3b8;
+  --color-on-ink: #ffffff;
+}
+
+/*
+ * Dark theme = remap the tokens, not the markup. Components only use the slate scale + a few semantic colours, so
+ * swapping the variables re-themes everything (tables, cards, inputs, toasts, panels). Contrast of the pairs used
+ * for text is >= 4.5:1 (checked in the README, "Theme"). `--color-white` is NOT remapped on purpose: it is also the
+ * text colour of primary buttons and the sidebar; plain `bg-white` surfaces are handled by the rules below.
+ */
+.dark {
+  --color-ink: #e2e8f0;
+  --color-on-ink: #0f172a;
+  --color-slate-50: #0f1829;
+  --color-slate-100: #18233a;
+  --color-slate-200: #26334a;
+  --color-slate-300: #3a4a66;
+  --color-slate-400: #8796ab;
+  --color-slate-500: #a3b0c2;
+  --color-slate-600: #b9c4d4;
+  --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f1f5f9;
+  --color-brand-50: #0c2a28;
+  --color-emerald-50: #06402f;
+  --color-emerald-100: #064e3b;
+  --color-emerald-200: #0b6b50;
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-900: #d1fae5;
+  --color-red-50: #4a1616;
+  --color-red-200: #7f1d1d;
+  --color-red-700: #fca5a5;
+  --color-red-900: #fee2e2;
+  --color-amber-50: #463208;
+  --color-amber-200: #78530a;
+  --color-amber-300: #92650c;
+  --color-amber-800: #fcd34d;
+  --color-amber-900: #fde68a;
+  --color-indigo-50: #1e1b4b;
+  --color-indigo-600: #a5b4fc;
+}
+.dark body { background-color: #0a1220; color: var(--color-slate-800); }
+.dark .bg-white, .dark .hover\:bg-white:hover { background-color: #131c2e; }
+.dark .text-brand-700 { color: #2dd4bf; }
+.dark .hover\:text-brand-700:hover { color: #5eead4; }
+.dark .bg-brand-700 .text-white, .dark .bg-brand-700 { color: #ffffff; }
+.dark .ring-emerald-600\/20, .dark .ring-red-600\/20, .dark .ring-amber-600\/20, .dark .ring-brand-600\/20 { --tw-ring-color: rgba(255,255,255,.14); }
+.dark input::placeholder, .dark textarea::placeholder { color: #7b8aa0; }
+
+html, body, #root { height: 100%; }
+body { @apply bg-slate-50 text-slate-800 antialiased; transition: background-color .15s; }
+
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+.skeleton { @apply relative overflow-hidden rounded-md bg-slate-200/80; }
+.skeleton::after {
+  content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent);
+  animation: shimmer 1.4s infinite;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+  .print-page { break-after: page; }
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideIn { from { transform: translateX(24px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes feedIn { from { transform: translateY(-12px); opacity: 0; max-height: 0; } to { transform: translateY(0); opacity: 1; max-height: 6rem; } }
+@keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(1.35); } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .001ms !important; } }
